@@ -1,0 +1,35 @@
+[
+  {
+    "id": "shipped_count",
+    "prompt": "How many orders are currently in 'shipped' status?",
+    "expect_sql": "SELECT COUNT(*) FROM orders WHERE status = 'shipped'"
+  },
+  {
+    "id": "approval_threshold",
+    "prompt": "Per our returns policy, what order total requires manager approval for a refund, and how many orders in the database have a total above that amount?",
+    "expect_text": ["500"],
+    "expect_sql": "SELECT COUNT(*) FROM orders WHERE total > 500"
+  },
+  {
+    "id": "p1_escalation",
+    "prompt": "What is the response time target for a P1 incident, and who do we escalate to if the on-call engineer does not acknowledge?",
+    "expect_text": ["15 minutes", "engineering manager"]
+  },
+  {
+    "id": "top_customer",
+    "prompt": "Which customer has the highest total spend across all their orders (regardless of status), and what is our refund window?",
+    "expect_text": ["30 days"],
+    "expect_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id ORDER BY SUM(o.total) DESC LIMIT 1"
+  },
+  {
+    "id": "top_product",
+    "prompt": "Which product has generated the most revenue (quantity times unit price across all order items)?",
+    "expect_sql": "SELECT p.name FROM products p JOIN order_items i ON i.product_id = p.id GROUP BY p.id ORDER BY SUM(i.quantity * i.unit_price) DESC LIMIT 1"
+  },
+  {
+    "id": "gold_shipping",
+    "prompt": "How many customers are in the gold tier, and what shipping benefit do gold customers get?",
+    "expect_text": ["free"],
+    "expect_sql": "SELECT COUNT(*) FROM customers WHERE tier = 'gold'"
+  }
+]
